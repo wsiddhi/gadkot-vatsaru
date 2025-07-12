@@ -1,0 +1,242 @@
+/* Full Page Styling */
+.about-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Hero Section */
+.about-hero {
+  background: url('https://upload.wikimedia.org/wikipedia/commons/d/d5/Rajmachi.jpg') no-repeat center center;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  margin: 0;
+  padding: 0;
+  top: -120px;
+}
+
+.about-hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.about-hero p {
+  font-size: 1.5rem;
+  font-weight: 400;
+  max-width: 700px;
+}
+
+/* About Content Section */
+.about-section {
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+}
+
+.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-image {
+  width: 450px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.about-text {
+  flex: 1;
+  max-width: 600px;
+}
+
+.about-text h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.about-text p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+/* Beliefs Section */
+.beliefs-section {
+  font-family: 'Nunito', sans-serif;
+  padding: 60px 20px;
+  background-color: #f5f5f5;
+  text-align: center;
+}
+
+.beliefs-section .container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  line-height: 1.4;
+  color: #222;
+}
+
+.beliefs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.card {
+  flex: 1 1 300px;
+  max-width: 400px;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card.light {
+  background-color: #e6f4ea; /* light green */
+  color: #2e7d32;
+}
+
+.card.dark {
+  background-color: #2e8b57; /* deep green */
+  color: #ffffff;
+}
+
+.icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.text h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.text p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.footer-note {
+  font-size: 1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Team Section */
+.team-section {
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.team-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.team-header span {
+  color: #2e8b57;
+}
+
+.team-header p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.team-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.team-member {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.team-member h2 {
+  margin: 10px 0 5px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.team-member h3 {
+  margin: 0 0 10px;
+  font-weight: normal;
+  color: #777;
+}
+
+.team-member p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image {
+    width: 90%;
+  }
+
+  .about-text {
+    max-width: 90%;
+  }
+
+  .beliefs {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    max-width: 90%;
+  }
+
+  .beliefs-section .container h1 {
+    font-size: 2rem;
+  }
+
+  .text h3 {
+    font-size: 1.25rem;
+  }
+
+  .text p {
+    font-size: 0.95rem;
+  }
+}

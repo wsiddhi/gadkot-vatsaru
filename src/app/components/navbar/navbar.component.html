@@ -1,0 +1,19 @@
+<nav class="navbar" [ngClass]="{ 'scrolled': isScrolled, 'default': !isScrolled }">
+  <div class="logo">
+    <img src="assets/logo.png" height="50px" width="50px" alt="Gadkot Vatsaru Logo" />
+    <span class="brand-name">Gadkot Vatsaru</span>
+  </div>
+
+  <div class="menu-toggle" (click)="toggleMenu()">
+    &#9776;
+  </div>
+
+  <ul class="nav-links" [ngClass]="{ 'open': isMenuOpen }">
+    <li><a href="#" (click)="closeMenu()">Home</a></li>
+    <li><a href="#about" (click)="closeMenu()">About</a></li>
+    <li><a href="#treks" (click)="closeMenu()">Treks</a></li>
+    <li><a href="#Diaries" (click)="closeMenu()">Diaries </a></li>
+    <li><a href="#contact" (click)="closeMenu()">Contact Us</a></li>
+
+  </ul>
+</nav>

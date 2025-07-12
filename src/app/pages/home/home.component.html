@@ -1,0 +1,609 @@
+<section class="hero-section">
+  <div class="hero-carousel-wrapper">
+    <img [src]="heroImages[currentHeroSlide]" alt="Hero image" class="hero-image" />
+  </div>
+
+  <div class="hero-text">
+    <h1 class="main-title">Gadkot Vatsaru</h1>
+    <h2 class="sub-title">Welcome to our beautiful trekking world!</h2>
+  </div>
+
+  <div class="hero-dash-overlay">
+  <div 
+    *ngFor="let image of heroImages; let i = index"
+    [ngClass]="{ 'active': currentHeroSlide === i }">
+  </div>
+</div>
+
+</section>
+<div id="google_translate_element" style="display: none;"></div>
+
+
+
+<!-- ✅ About Section with ID -->
+<section class="about-section" id="about">
+   <div class="about-zoom-wrapper"></div>
+  <div class="about-container">
+    <!-- Left: Image -->
+    <div class="about-image" #aboutImage>
+      <img src="assets/about_us.jpg" alt="About Gadkot Vatsaru" />
+    </div>
+
+    <!-- Right: Text -->
+    <div class="about-text" #aboutText>
+      <h2>Welcome to Gadkot Vatsaru</h2>
+      <br>
+      <p>
+        Founded in 2024, Gadkot Vatsaru is more than a trekking community—it's a movement dedicated to celebrating the rich legacy of <strong>Chhatrapati Shivaji Maharaj</strong>.
+        Every trek we lead is a step into history, designed to awaken pride, courage, and awareness among today's explorers.
+        Our mission is to revive and preserve the untold stories of Swarajya through carefully curated treks to historic forts, battle sites, and natural landscapes once walked by Maratha warriors.
+        We blend heritage education with exhilarating trails, creating immersive journeys that spark inspiration.
+        Whether you’re a first-time hiker or a seasoned adventurer, Gadkot Vatsaru offers not just a trail—but a tribute to the spirit of Shivaji Maharaj and the land he fought to protect.
+      </p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- ✅ Stats Section -->
+<section class="stats-section">   
+    
+  <div class="stats-cards">
+    <div class="stat-card" style="--i: 0">
+      <i class="fas fa-users"></i>
+      <h2>{{ explorersCount }}+</h2>
+      <p>Explorers</p>
+    </div>
+    <div class="stat-card" style="--i: 1">
+      <i class="fas fa-hiking"></i>
+      <h2>{{ adventuresCount }}+</h2>
+      <p>Adventures</p>
+    </div>
+    <div class="stat-card" style="--i: 2">
+      <i class="fas fa-map-marker-alt"></i>
+      <h2>{{ destinationsCount }}+</h2>
+      <p>Destinations</p>
+    </div>
+  </div>
+</section>
+
+<section class="beliefs-section">
+  <h2 class="section-title"> Our Beliefs</h2>
+  <div class="beliefs-row">
+
+    <div class="belief-block green-block fade-up" #card>
+      <div class="belief-icon">🌄</div>
+      <div class="belief-details">
+        <h3>Wild at Heart</h3>
+        <p>We live for trails, peaks, and open skies.</p>
+      </div>
+    </div>
+
+    <div class="belief-block yellow-block fade-up" #card>
+      <div class="belief-icon">🧭</div>
+      <div class="belief-details">
+        <h3>Safe Strides</h3>
+        <p>Trained guides. Smart plans. No shortcuts.</p>
+      </div>
+    </div>
+
+    <div class="belief-block green-block fade-up" #card>
+      <div class="belief-icon">⛰️</div>
+      <div class="belief-details">
+        <h3>Trek Together</h3>
+        <p>Every step is stronger when we move as one.</p>
+      </div>
+    </div>
+
+    <div class="belief-block yellow-block fade-up" #card>
+      <div class="belief-icon">🔥</div>
+      <div class="belief-details">
+        <h3>Adventure With Soul</h3>
+        <p>We chase memories, not medals. Purpose over pride.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="treks" #trekSection class="treks-section">
+  <h2 class="section-title">Treks</h2>
+
+  <div class="carousel-container">
+    <!-- Left Arrow -->
+    <button class="carousel-arrow left" (click)="prevTrek()" aria-label="Previous Trek">‹</button>
+
+    <!-- Right Arrow -->
+    <button class="carousel-arrow right" (click)="nextTrek()" aria-label="Next Trek">›</button>
+
+    <div #carouselTrack class="carousel-track">
+      <div
+        *ngFor="let trek of treks; let i = index"
+        #carouselCard
+        class="trek-card"
+        [ngClass]="{
+          active: i === currentIndex,
+          left: getRelativeIndex(i) === -1,
+          right: getRelativeIndex(i) === 1,
+          'second-left': getRelativeIndex(i) === -2,
+          'second-right': getRelativeIndex(i) === 2,
+          'far-left': getRelativeIndex(i) < -2,
+          'far-right': getRelativeIndex(i) > 2
+        }"
+      >
+      <div class="trek-image-wrapper">
+        <img [src]="trek.image" [alt]="trek.name + ' image'" class="trek-image" />
+        </div>
+        <div class="trek-info">
+          <h3 class="trek-name">{{ trek.name }}</h3>
+          <p class="trek-trekkers">Trekkers: {{ trek.trekkers }}</p>
+          <a (click)="openModal(trek)" class="learn-more-link" role="button" tabindex="0">Learn More</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dot navigation -->
+    <div class="dots">
+      <span
+        *ngFor="let trek of treks; let i = index"
+        (click)="goToTrek(i)"
+        [class.active]="i === currentIndex"
+        class="dot"
+        [attr.aria-label]="'Navigate to ' + trek.name"
+      ></span>
+    </div>
+
+   
+  </div>
+
+  <!-- Trek Details Modal -->
+  <div class="trek-model-overlay" *ngIf="selectedTrek" (click)="closeModal()">
+    <div class="trek-model" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closeModal()">×</button>
+
+      <!-- Image Carousel -->
+      <div class="trek-carousel">
+        <div class="dash-indicator-bar">
+  <div
+    *ngFor="let img of selectedTrek.gallery; let i = index"
+    class="dash"
+    [class.active]="i === currentImageIndex"
+  ></div>
+</div>
+
+
+        <!-- Carousel Controls -->
+        <button class="carousel-btn left" (click)="prevImage()">&#10094;</button>
+
+        <!-- Main Image -->
+        <img
+          class="carousel-image"
+          [src]="selectedTrek.gallery[currentImageIndex]"
+          [alt]="selectedTrek.name + ' image'"
+        />
+
+        <button class="carousel-btn right" (click)="nextImage()">&#10095;</button>
+      </div>
+
+      <!-- Trek Details -->
+      <div class="trek-details">
+        <h2 class="modal-title">{{ selectedTrek.title }}</h2>
+        <p class="modal-description">{{ selectedTrek.description }}</p>
+        <p><strong>📍 Location:</strong> {{ selectedTrek.location }}</p>
+        <p><strong>🏰 History:</strong> {{ selectedTrek.history }}</p>
+        <p><strong>⭐ Rating:</strong> {{ selectedTrek.rating }}/5</p>
+        
+
+        <h4>Experiences:</h4>
+        <ul>
+          <li *ngFor="let exp of selectedTrek.experiences">✅ {{ exp }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="upcoming-treks" #upcomingTrekSection class="treks-section">
+  <h2 class="section-title">Upcoming Treks</h2>
+
+  <div class="carousel-container">
+    <!-- Left Arrow -->
+    <button class="carousel-arrow left" (click)="prevUpcomingTrek()" aria-label="Previous Upcoming Trek">‹</button>
+
+    <!-- Right Arrow -->
+    <button class="carousel-arrow right" (click)="nextUpcomingTrek()" aria-label="Next Upcoming Trek">›</button>
+
+    <!-- Carousel Track -->
+    <div #upcomingCarouselTrack class="carousel-track">
+      <div
+        *ngFor="let trek of upcomingTreks; let i = index"
+        #upcomingCarouselCard
+        class="trek-card"
+        [ngClass]="{
+          active: i === currentUpcomingIndex,
+          left: getUpcomingRelativeIndex(i) === -1,
+          right: getUpcomingRelativeIndex(i) === 1,
+          'second-left': getUpcomingRelativeIndex(i) === -2,
+          'second-right': getUpcomingRelativeIndex(i) === 2,
+          'far-left': getUpcomingRelativeIndex(i) < -2,
+          'far-right': getUpcomingRelativeIndex(i) > 2
+        }"
+      >
+        <img [src]="trek.image" [alt]="trek.name + ' image'" class="trek-image" />
+        <div class="trek-info">
+          <h3 class="trek-name">{{ trek.name }}</h3>
+          <p class="trek-trekkers">Expected Trekkers: {{ trek.expectedTrekkers || trek.seatsLeft }}</p>
+          <a (click)="openUpcomingModal(trek)" class="learn-more-link" role="button" tabindex="0">Learn More</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dot Navigation -->
+    <div class="dots">
+      <span
+        *ngFor="let trek of upcomingTreks; let i = index"
+        (click)="goToUpcomingTrek(i)"
+        [class.active]="i === currentUpcomingIndex"
+        class="dot"
+        [attr.aria-label]="'Navigate to ' + trek.name"
+      ></span>
+    </div>
+  </div>
+
+  <!-- Trek Modal -->
+  <div class="trek-model-overlay" *ngIf="selectedUpcomingTrek" (click)="closeUpcomingModal()">
+    <div class="trek-model" (click)="$event.stopPropagation()">
+      <button class="close-button" (click)="closeUpcomingModal()">×</button>
+
+      <!-- Image Carousel -->
+      <div class="trek-carousel">
+        <div class="dash-indicator-bar">
+          <div
+            *ngFor="let img of selectedUpcomingTrek.gallery; let i = index"
+            class="dash"
+            [class.active]="i === currentUpcomingImageIndex"
+          ></div>
+        </div>
+
+        <button class="carousel-btn left" (click)="prevUpcomingImage()">&#10094;</button>
+        <img
+          class="carousel-image"
+          [src]="selectedUpcomingTrek.gallery[currentUpcomingImageIndex]"
+          [alt]="selectedUpcomingTrek.name + ' image'"
+        />
+        <button class="carousel-btn right" (click)="nextUpcomingImage()">&#10095;</button>
+      </div>
+
+      <!-- Trek Details -->
+      <div class="trek-details">
+        <h2 class="modal-title">{{ selectedUpcomingTrek.title }}</h2>
+        <p><strong>🗺️ Name:</strong> {{ selectedUpcomingTrek.name }}</p>
+        <p><strong>🖼️ Image:</strong> {{ selectedUpcomingTrek.image }}</p>
+        <p><strong>📅 Date:</strong> {{ selectedUpcomingTrek.date }}</p>
+        <p><strong>✏️ Short Description:</strong> {{ selectedUpcomingTrek.shortDescription }}</p>
+        <p><strong>📍 Location:</strong> {{ selectedUpcomingTrek.location }}</p>
+        <p><strong>⛰️ Difficulty:</strong> {{ selectedUpcomingTrek.difficulty }}</p>
+        <p><strong>🪑 Seats Left:</strong> {{ selectedUpcomingTrek.seatsLeft }}</p>
+        <p><strong>📝 Description:</strong> {{ selectedUpcomingTrek.description }}</p>
+        <p><strong>🏰 History:</strong> {{ selectedUpcomingTrek.history }}</p>
+        <p><strong>⭐ Rating:</strong> {{ selectedUpcomingTrek.rating }}/5</p>
+
+        <h4>✅ Experiences:</h4>
+        <ul>
+          <li *ngFor="let exp of selectedUpcomingTrek.experiences">{{ exp }}</li>
+        </ul>
+
+        <p><strong>💰 Payment:</strong> Payment details will be shared upon registration or via the contact form.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ================= TEAM SECTION ================= -->
+<section class="team-section" id="team">
+  <h2 class="section-title">Our Passionate Team Members</h2>
+  <div class="team-container">
+  
+    <div class="team-member">
+      <div class="image-wrapper">
+        <img src="assets/team/shrikrushna.jpg" alt="Shrikrushna Suryawanshi">
+        <a href="https://www.instagram.com/theshrikrushna/" class="insta-icon" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <h3>Shrikrushna Suryawanshi</h3>
+      <p>Trek Lead & Community Guide</p>
+    </div>
+
+    <!-- Repeat for each member -->
+    <div class="team-member">
+      <div class="image-wrapper">
+        <img src="assets/team/siddesh.jpg" alt="Siddesh Pote">
+        <a href="https://www.instagram.com/sid_pote_20/" class="insta-icon" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <h3>Siddesh Pote</h3>
+      <p>Backend & Operations Head</p>
+    </div>
+
+    <div class="team-member">
+      <div class="image-wrapper">
+        <img src="assets/team/gaurav.jpg" alt="Gaurav Zagade">
+        <a href="https://www.instagram.com/gaurav_zagade/" class="insta-icon" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <h3>Gaurav Zagade</h3>
+      <p>Creative & Content Lead</p>
+    </div>
+
+    <div class="team-member">
+      <div class="image-wrapper">
+        <img src="assets/team/samarpit.png" alt="Samarpit Dhage">
+        <a href="https://www.instagram.com/dhagesamarpit_1221/" class="insta-icon" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <h3>Samarpit Dhage</h3>
+      <p>Social Media & Outreach Head</p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section id="Diaries" class="diaries-section">
+<div class="testimonial-bg-fix">
+  <div class="testimonial-section">
+    <h2>The Vatsaru <span> Diaries </span></h2>
+
+    <div class="testimonial-scroller">
+      <button class="scroll-btn left" (click)="scrollLeft()">&#10094;</button>
+
+      <div class="testimonial-slider" id="testimonialSlider">
+        <div class="testimonial-card" *ngFor="let t of testimonials">
+          <!-- VIDEO TYPE -->
+          <ng-container *ngIf="t.type === 'video'; else textCard">
+            <div class="video-card">
+              <video controls [poster]="t.poster">
+                <source [src]="t.video" type="video/mp4" />
+              </video>
+              <p class="name">{{ t.name }}</p>
+              <p class="tag">{{ t.tag }}</p>
+              <p class="meta">{{ t.detail }}</p>
+            </div>
+          </ng-container>
+
+          <!-- TEXT TYPE -->
+          
+<ng-template #textCard>
+  <div class="text-card">
+    <div class="top-content">
+      <p class="quote">{{ t.quote }}</p>
+    </div>
+
+    <div class="bottom-meta">
+      <p class="name">{{ t.name }}</p>
+      <p class="tag">{{ t.tag }}</p>
+      <p class="meta">{{ t.detail }}</p>
+    </div>
+  </div>
+</ng-template>
+
+
+        </div>
+      </div>
+
+      <button class="scroll-btn right" (click)="scrollRight()">&#10095;</button>
+    </div>
+  </div>
+  
+</div>
+</section>
+
+
+
+
+
+<!-- ✅ Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="full-width-heading-wrapper">
+    <h2 class="contact-main-heading">Contact Us</h2>
+  </div>
+ 
+  <div class="contact-container">
+     
+    
+    <!-- FORM SIDE -->
+    <div class="contact-form">
+      <h2>Get In Touch!</h2>
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+
+        <!-- Name & Email Row -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name <span>*</span></label>
+            <div class="input-icon">
+              <i class="fa fa-user"></i>
+              <input id="name" formControlName="name" placeholder="Name" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email <span>*</span></label>
+            <div class="input-icon">
+              <i class="fa fa-envelope"></i>
+              <input id="email" formControlName="email" placeholder="Email" />
+            </div>
+          </div>
+        </div>
+
+       <div class="form-group">
+    <label for="phone">Your Phone <span>*</span></label>
+    <div class="input-icon">
+      <i class="fa fa-phone"></i>
+      <input id="phone" formControlName="phone" placeholder="Phone" />
+    </div>
+  </div>
+        
+        <!-- Subject Dropdown -->
+        <div class="form-group">
+          <label for="subject">Subject <span>*</span></label>
+          <div class="input-icon">
+            <i class="fa fa-file-alt"></i>
+            <select id="subject" formControlName="subject">
+              <option value="">Subject</option>
+              <option *ngFor="let option of subjectOptions" [value]="option">{{ option }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Trek Selection (Conditional) -->
+        <div class="form-group" *ngIf="contactForm.get('subject')?.value === 'Upcoming Trek'">
+          <label for="trek">Select Trek <span>*</span></label>
+          <div class="input-icon">
+            <i class="fa fa-mountain"></i>
+            <select id="trek" formControlName="trek">
+              <option value="">Choose a trek</option>
+              <option *ngFor="let trek of trekOptions" [value]="trek">{{ trek }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Message Field -->
+<div class="form-group">
+            <label for="message">Message <span>*</span></label>
+            <div class="input-icon">
+              <i class="fa fa-comment-dots"></i>
+              <input id="message" formControlName="message" placeholder=" Message" />
+            </div>
+          </div>
+        
+
+        <!-- Recaptcha -->
+        <div class="form-group recaptcha-box">
+          <div class="g-recaptcha" data-sitekey="your-site-key-here"></div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" [disabled]="contactForm.invalid" class="send-btn">Send Message</button>
+        <p *ngIf="formSubmitted" class="success-msg">✅ Thank you! We’ll get back to you soon.</p>
+      </form>
+    </div>
+
+    
+
+    <!-- 📍 Location Map and Office Info -->
+    <div class="contact-location-card">
+      <iframe
+        class="map-frame"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.858559225876!2d74.02288197496219!3d18.49006488259753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2e805e62101f9%3A0x20beded1f9debf8d!2sMIT%20Art%2C%20Design%20%26%20Technology%20University!5e0!3m2!1sen!2sin!4v1748936719789!5m2!1sen!2sin"
+        width="100%"
+        height="250"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+
+      <div class="office-info">
+        <div class="icon-wrapper">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <h3>Office</h3>
+        <p>
+          MIT Art, Design & Technology University<br />
+          Near Bharat Petrol Pump, Rajbaugh, Loni Kalbhor,<br />
+          Pune, Maharashtra 412201
+        </p>
+        <a href="https://maps.app.goo.gl/8hAY5PsKYgjh5SjX9" target="_blank">
+          View on Google map
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ✅ Simple Contact Info Section -->
+<section class="simple-contact-info">
+  <div class="contact-info-row">
+
+    <!-- 📞 Phone -->
+    <div class="info-item">
+      <div class="outlined-icon">
+  <i class="fa-solid fa-phone" style="color: transparent; -webkit-text-stroke: 1.5px #2e8b57;"></i>
+
+
+</div>
+
+      <h3>Phone</h3>
+      <p>Feel free to call us anytime so we can better understand your needs.</p>
+      <a href="tel:+91 9022370086">+91 9022370086</a>
+    </div>
+
+    <!-- ✉️ Email -->
+    <div class="info-item">
+    <i class="fa-solid fa-envelope" style="color: transparent; -webkit-text-stroke: 1.5px #2e8b57;"></i>
+
+      <h3>Email</h3>
+      <p>Email us your requirements, and we'll get back to you soon.</p>
+      <a href="mailto:.com">gadkotvatsaru&#64;gmail.comg</a>
+    </div>
+
+  </div>
+</section>
+
+
+
+<footer class="footer-section">
+  <div class="footer-content">
+    <!-- Head Office Info -->
+    <div class="footer-column">
+      <h3>Head Office</h3>
+      <p><i class="fas fa-map-marker-alt"></i> MIT ADT University, Loni</p>
+      <p><i class="fas fa-phone-alt"></i> <a href="tel:+91 7262869120">+91 7262869120</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:gadkotvatsaru@gmail.com"> contact: gadkotvatsaru&#64;gmail.com</a></p>
+
+      <div class="social-links">
+  <!-- Instagram -->
+  <a href="https://www.instagram.com/gadkot_vatsaru" target="_blank" rel="noopener noreferrer" class="social-icon">
+    <i class="fab fa-instagram"></i>
+  </a>
+&nbsp;
+  <!-- WhatsApp -->
+  <a href="https://chat.whatsapp.com/CV09jkFHtTB4A6gWkK7Rhz" target="_blank" rel="noopener noreferrer" class="social-icon">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+</div>
+    <!-- Useful Links -->
+    <div class="footer-column">
+      <h3>Useful Pages</h3>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#treks">Upcoming Treks</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="left">
+      © <strong>Gadkot Vatsaru</strong>, All Rights Reserved.
+    </div>
+    <div class="right">
+    </div>
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" (click)="scrollToTop()">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+</footer>
+
